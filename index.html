@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FutsalStats - Control de Partido</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>FutsalStats</h1>
+      <p>Control de partido y estadísticas de fútbol sala</p>
+    </header>
+
+    <main class="layout">
+      <section class="card timer-card">
+        <h2>Control del partido</h2>
+        <div class="scoreboard">
+          <div>
+            <span>Periodo</span>
+            <strong id="period">1ª Parte</strong>
+          </div>
+          <div>
+            <span>Tiempo</span>
+            <strong id="clock">25:00</strong>
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button id="startPauseBtn">Iniciar</button>
+          <button id="nextPeriodBtn" class="secondary">Siguiente parte</button>
+          <button id="resetMatchBtn" class="danger">Reiniciar partido</button>
+        </div>
+      </section>
+
+      <section class="card roster-card">
+        <h2>Plantilla y tiempo en pista</h2>
+        <form id="playerForm" class="inline-form">
+          <input id="playerName" type="text" placeholder="Nombre del jugador" required />
+          <button type="submit">Añadir</button>
+        </form>
+        <p class="hint">Marca los 5 jugadores que están en pista. El tiempo se acumula automáticamente mientras el reloj está en marcha.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>En pista</th>
+              <th>Jugador</th>
+              <th>Minutos jugados</th>
+            </tr>
+          </thead>
+          <tbody id="playerTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card stats-card">
+        <h2>Estadísticas del partido</h2>
+        <div id="statsGrid" class="stats-grid"></div>
+      </section>
+    </main>
+
+    <template id="statCardTemplate">
+      <article class="stat-card">
+        <h3></h3>
+        <p class="value">0</p>
+        <div class="buttons">
+          <button class="minus secondary">-</button>
+          <button class="plus">+</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
